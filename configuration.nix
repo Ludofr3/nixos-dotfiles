@@ -14,11 +14,6 @@
   time.timeZone = "Europe/Paris";
   
 
-  nixpkgs.config.permittedInsecurePackages = [
-    "electron-39.8.10"
-  ];
-  
-
   networking.networkmanager.enable = true;
   networking.networkmanager.wifi.powersave = true;
 

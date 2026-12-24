@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, pkgs-unstable, inputs, ... }:
 {
 
   environment.systemPackages = with pkgs; [
@@ -24,14 +24,14 @@
     pavucontrol
     webcord
     hyprpanel
+    hyprpicker
+    pkgs-unstable.brave
     # hyprswitch failed for now
     inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
     # TODO wireguard
     (where-is-my-sddm-theme.override {
         variants = ["qt5"];
     })
-    blender
-
     vscode.fhs # fhs allows for extensions to use internal binaries
 
     python3
@@ -39,7 +39,7 @@
     polkit_gnome
     qt6.qtwayland
     libsForQt5.qtwayland
-    xorg.xcbutilcursor
+    libxcb-cursor
   ];
 
   systemd.user.services.swww = {
