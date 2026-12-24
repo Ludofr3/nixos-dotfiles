@@ -73,10 +73,10 @@
     libxcb-cursor
   ];
 
-  systemd.user.services.swww = {
+  systemd.user.services.awww = {
     description = "Simple Wayland Wallpaper";
     serviceConfig = {
-      ExecStart = "${pkgs.swww}/bin/swww-daemon";
+      ExecStart = "${pkgs.awww}/bin/awww-daemon";
       Restart = "always";
       RestartSec = 1;
     };
