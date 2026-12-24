@@ -37,11 +37,15 @@ let
       echo "Error: repository has no origin remote." >&2
       exit 1
     }
-    if [ "$origin_url" != "${repoUrl}" ]; then
-      echo "Error: unexpected origin URL: $origin_url" >&2
-      echo "Expected: ${repoUrl}" >&2
-      exit 1
-    fi
+    case "$origin_url" in
+      "${repoUrl}"|"git@github.com:Ludofr3/nixos-dotfiles.git"|"ssh://git@github.com/Ludofr3/nixos-dotfiles.git")
+        ;;
+      *)
+        echo "Error: unexpected origin URL: $origin_url" >&2
+        echo "Expected the HTTPS or SSH URL for Ludofr3/nixos-dotfiles." >&2
+        exit 1
+        ;;
+    esac
 
     if ! "$git_bin" -C "$repo_path" diff --cached --quiet; then
       echo "Error: the Git index already contains staged changes. Commit or unstage them first." >&2
