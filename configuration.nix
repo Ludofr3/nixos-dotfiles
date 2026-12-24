@@ -23,7 +23,6 @@
   services.fail2ban.enable = true; # block repeated ssh login attemps
   services.tlp.enable = true; # power gestion/savings
 
-  services.autoUpdateConfig.enable = false; # auto uplaod nixos config on github after a 'sudo nixos-rebuild switch'
   security.polkit.enable = true;
 
   services.tailscale.enable = true;

@@ -40,6 +40,7 @@
         ./desktop.nix
         ./users.nix
         ./dotfiles.nix
+        #./cachix # FIXME: unused file, check cachix 
       ];
     };
 
