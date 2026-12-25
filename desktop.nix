@@ -6,59 +6,20 @@
     bind
     # NOTE: Affiche rapidement les informations système dans le terminal.
     fastfetch
-    # NOTE: Fournit le terminal Kitty utilise par la configuration Hyprland.
-    kitty
-    # NOTE: Permet d'accéder au presse-papiers Wayland depuis le terminal.
-    wl-clipboard
     # NOTE: Formate les fichiers Nix.
     nixfmt
-    # NOTE: Lanceur d'applications pour Wayland.
-    wofi
     # NOTE: Affiche l'arborescence des dossiers dans le terminal.
     tree
-    # NOTE: Verrouille l'ecran dans la session Hyprland.
-    hyprlock
-    # NOTE: Traitement JSON necessaire au script Hyprland focus.sh.
-    jq
     # NOTE: Charge automatiquement les environnements via les fichiers .envrc.
     direnv
-    # NOTE: Navigateur web Firefox.
-    firefox
-    # NOTE: Permet de regler la luminosite de l'ecran.
-    brightnessctl
-    # NOTE: Implémente les services audio PipeWire.
-    pipewire
-    # NOTE: Gere les sessions PipeWire et la configuration des appareils audio.
-    wireplumber
-    # NOTE: Capture des images d'ecran sous Wayland.
-    grim
-    # NOTE: Permet de selectionner une zone d'ecran sous Wayland.
-    slurp
-    # NOTE: Affiche la barre d'etat Wayland.
-    waybar
-    # NOTE: Gere les fonds d'ecran dans Hyprland.
-    hyprpaper
     # NOTE: Fournit une interface graphique pour gérer les appareils Bluetooth.
     blueman
-    # NOTE: Fournit une interface graphique de configuration PulseAudio/PipeWire.
-    pavucontrol
-    # NOTE: Fournit le client de messagerie WebCord.
-    webcord
-    # NOTE: Integre un panneau bureau pour Hyprland.
-    hyprpanel
-    # NOTE: Permet de choisir une couleur a l'ecran avec pipette.
-    hyprpicker
-    # NOTE: Navigateur Brave, installe depuis le canal unstable.
-    pkgs-unstable.brave
     # NOTE: Extrait les couleurs d'un fond d'ecran et genere les palettes Matugen.
     inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
     # NOTE: Fournit le theme SDDM configuré pour utiliser Qt 5.
     (where-is-my-sddm-theme.override {
         variants = ["qt5"];
     })
-    # NOTE: Fournit VS Code dans un environnement FHS pour les extensions utilisant des binaires internes.
-    vscode.fhs
-
     # NOTE: Fournit l'interprete Python et les outils associés.
     python3
     # NOTE: Grave les images systeme sur les cartes SD Raspberry Pi.
@@ -72,6 +33,14 @@
     # NOTE: Fournit le correcteur de curseur XCB utilise sur certains environnements.
     libxcb-cursor
   ];
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+  };
 
   systemd.user.services.awww = {
     description = "Simple Wayland Wallpaper";

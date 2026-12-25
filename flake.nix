@@ -25,15 +25,15 @@
 
   outputs = inputs@{ self, nixpkgs, nix-flatpak, nixos-generators, ... }: let
     system = "x86_64-linux";
+    pkgs-unstable = import inputs.nixpkgs-unstable {
+      inherit system;
+      config.allowUnfree = true;
+    };
   in {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = {
-	      inherit inputs;
-      	pkgs-unstable = import inputs.nixpkgs-unstable {
-	        inherit system;
-	        config.allowUnfree = true;
-        };
+        inherit inputs pkgs-unstable;
       };
       modules = [
         {
@@ -48,7 +48,7 @@
             backupFileExtension = "backup";
 
             extraSpecialArgs = {
-              inherit inputs;
+              inherit inputs pkgs-unstable;
             };
 
             users.ludofr3 = import ./home/ludofr3.nix;
@@ -64,7 +64,7 @@
         ./virtualization.nix
         ./desktop.nix
         ./users.nix
-        ./dotfiles.nix
+        #./dotfiles.nix
         #./cachix # FIXME: unused file, check cachix 
       ];
     };
