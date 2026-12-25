@@ -3,7 +3,18 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";   
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    hyprland-dotfiles = {
+      url = "github:Ludofr3/hyprland-dotfiles";
+      flake = false;
+    };
+
     hyprpanel.url = "github:Jas-SinghFSU/HyprPanel/3332d309e4bdac156d383f26a5e2320dbcf8a7d3"; # Apl 23 2026 Archived
     matugen.url = "github:InioX/Matugen";
     # FIXME: utiliser une version plus recente de flatpak
@@ -30,9 +41,22 @@
 	        nixpkgs.overlays = [
 	          inputs.hyprpanel.overlay
 	        ];
+
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "backup";
+
+            extraSpecialArgs = {
+              inherit inputs;
+            };
+
+            users.ludofr3 = import ./home/ludofr3.nix;
+          };
 	      }
         nix-flatpak.nixosModules.nix-flatpak
-        
+        inputs.home-manager.nixosModules.home-manager
+
         ./hardware-configuration.nix
 	      ./update-config.nix
         ./configuration.nix
