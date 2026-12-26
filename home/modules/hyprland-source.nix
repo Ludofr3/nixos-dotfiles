@@ -4,7 +4,7 @@ let
   homeDir = config.home.homeDirectory;
 
   # Version épinglée dans flake.lock
-  storeRoot = toString inputs.hyprland-dotfile;
+  storeRoot = toString inputs.hyprland-dotfiles;
 
   # Dépôt Git local
   localRoot = "${homeDir}/hyprland-dotfiles";
@@ -116,6 +116,7 @@ in
     "hyprland-source-switch.conf".text = ''
       bind = SUPER, F12, exec, hyprland-config-source local
       bind = SUPER_SHIFT, F12, exec, hyprland-config-source store
+      bind = SUPER_CTRL, F12, exec, hyprland-config-source status
     '';
 
     "hyprland-source-switch.lua".text = ''
@@ -127,6 +128,11 @@ in
       hl.bind(
         "SUPER + SHIFT + F12",
         hl.dsp.exec_cmd("hyprland-config-source store")
+      )
+      
+      hl.bind(
+        "SUPER + CTRL + F12",
+        hl.dsp.exec_cmd("hyprland-config-source status")
       )
     '';
   };
