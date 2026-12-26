@@ -1,6 +1,10 @@
 { config, pkgs, pkgs-unstable, inputs, ... }:
 
 {
+  # imports = [
+  #   ./wayle.nix
+  # ];
+
   home.username = "ludofr3";
   home.homeDirectory = "/home/ludofr3";
 

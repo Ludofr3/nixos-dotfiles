@@ -5,7 +5,7 @@ let
 
   dotfilesRepo = builtins.fetchGit {
     url = dotfilesRepoUrl;
-    rev = "85e756b17cd9b504aca2f4942b4451d6c10f5dd5";
+    rev = "34ce296393967144ae04f49a1f1ba752435ca4ab";
   };
 
   # Get all users with home directories
