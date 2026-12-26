@@ -23,50 +23,54 @@
     nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-flatpak, nixos-generators, ... }: let
-    system = "x86_64-linux";
-    pkgs-unstable = import inputs.nixpkgs-unstable {
-      inherit system;
-      config.allowUnfree = true;
-    };
-  in {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      inherit system;
-      specialArgs = {
-        inherit inputs pkgs-unstable;
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      nix-flatpak,
+      nixos-generators,
+      ...
+    }:
+    let
+      system = "x86_64-linux";
+      pkgs-unstable = import inputs.nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
       };
-      modules = [
-        {
-	        nixpkgs.config.allowUnfree = true;
-	        nixpkgs.overlays = [
-	          inputs.hyprpanel.overlay
-	        ];
+    in
+    {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {
+          inherit inputs pkgs-unstable;
+        };
+        modules = [
+          {
+            nixpkgs.config.allowUnfree = true;
+            nixpkgs.overlays = [
+              inputs.hyprpanel.overlay
+            ];
 
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "backup";
 
-            extraSpecialArgs = {
-              inherit inputs pkgs-unstable;
+              extraSpecialArgs = {
+                inherit inputs pkgs-unstable;
+              };
+
+              users.ludofr3 = import ./home/ludofr3.nix;
             };
+          }
+          nix-flatpak.nixosModules.nix-flatpak
+          inputs.home-manager.nixosModules.home-manager
 
-            users.ludofr3 = import ./home/ludofr3.nix;
-          };
-	      }
-        nix-flatpak.nixosModules.nix-flatpak
-        inputs.home-manager.nixosModules.home-manager
-
-        ./hardware-configuration.nix
-	      ./update-config.nix
-        ./configuration.nix
-        ./development.nix
-        ./virtualization.nix
-        ./desktop.nix
-        ./users.nix
-        #./dotfiles.nix
-        #./cachix # FIXME: unused file, check cachix 
-      ];
+          ./hardware-configuration.nix
+          ./update-config.nix
+          ./configuration.nix
+          ./users.nix
+        ];
+      };
     };
-  };
 }

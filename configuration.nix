@@ -1,49 +1,25 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, ... }:
 {
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  boot.loader.systemd-boot.configurationLimit = 5;  
+  imports = [
+    ./modules/system/boot.nix
+    ./modules/system/networking.nix
+    ./modules/system/security.nix
+    ./modules/system/audio.nix
+    ./modules/desktop/hyprland.nix
+    ./modules/desktop/display-manager.nix
+    ./modules/desktop/bluetooth.nix
+    ./modules/desktop/fonts.nix
+    ./modules/development.nix
+    ./modules/virtualization.nix
+  ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
-
-  nixpkgs.config.allowUnfree = true;   
-
-  networking.hostName = "nixos"; # Define your hostname.
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   time.timeZone = "Europe/Paris";
-  
 
-  networking.networkmanager.enable = true;
-  networking.networkmanager.wifi.powersave = true;
-
-  programs.hyprland.enable = true;
-
-  services.displayManager.defaultSession = "hyprland";
-  services.fail2ban.enable = true; # block repeated ssh login attemps
-  services.tlp.enable = true; # power gestion/savings
-
-  security.polkit.enable = true;
-
-  services.tailscale.enable = true;
-  #services.tailscale.package = pkgs.unstable.tailscale;
-  networking.firewall = {
-   enable = true;
-   # if packets are still dropped, they will show up in dmesg
-   logReversePathDrops = true;
- #  trustedInterfaces =  [ config.services.tailscale.interfaceName ];
- #  allowedUDPPorts = [ config.services.tailscale.port ];
-  };
-
-  #systemd.services.tailscaled.serviceConfig.Environment = [
-  #  "TS_DEBUG_FIREWALL_MODE=nftables"
-  #];
-
-  #systemd.network.wait-online.enable = false;
-  #boot.initrd.systemd.network.wait-online.enable = false;
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocales = [
     "en_US.UTF-8/UTF-8"
@@ -66,16 +42,13 @@
     LC_COLLATE = "es_VE.UTF-8";
   };
 
-  # Configure keymap in X11
   services.xserver.xkb = {
     layout = "fr";
     variant = "azerty";
   };
 
-  # Configure console keymap
   console.keyMap = "fr";
 
-  # enable oh my zsh
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
   programs.zsh.ohMyZsh = {
@@ -84,35 +57,11 @@
     plugins = [ "direnv" ];
   };
 
-  # enable ssh
-  services.openssh = {
-    enable = true;
-    openFirewall = true;
-    settings = {
-      PasswordAuthentication = false;
-      PermitRootLogin = "no";
-      AllowUsers = [ "ludofr3" ];
-      #PubkeyAuthentication = true;
-    };
-  };
-
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-    theme = "where_is_my_sddm_theme_qt5";
-  };
-
   programs.git.enable = true;
 
   environment.interactiveShellInit = ''
     alias update='curl -sSL https://raw.githubusercontent.com/Ludofr3/nixos-dotfiles/main/install.sh | nix-shell -p git --run "sh -s -- laptop"'
   '';
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "24.11"; # Did you read the comment?
+  system.stateVersion = "24.11";
 }
