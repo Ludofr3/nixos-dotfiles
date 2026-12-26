@@ -5,6 +5,7 @@
     ./modules/services.nix
     ./modules/applications.nix
     ./modules/cursor.nix
+    ./modules/hyprland-source.nix
   ];
 
   home.username = "ludofr3";
