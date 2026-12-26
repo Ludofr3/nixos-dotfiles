@@ -68,11 +68,11 @@
     "hyprland-dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1798295852,
-        "narHash": "sha256-yF012/4tUYjhdeq/4G5U5Ct+i+8IeaV+ujnAn3oLaKE=",
+        "lastModified": 1798297091,
+        "narHash": "sha256-EThA4iCB/Y5LvCP36gSGtKQAs/QIr77ot9PxOurqIxs=",
         "owner": "Ludofr3",
         "repo": "hyprland-dotfiles",
-        "rev": "31efb69ce8cd26bd70eeb88677e981dae7c093e2",
+        "rev": "e84ee3fa98c3d98264a4d640ad7dba54c2e28fbf",
         "type": "github"
       },
       "original": {

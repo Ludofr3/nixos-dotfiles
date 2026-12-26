@@ -4,6 +4,7 @@
     ./modules/packages.nix
     ./modules/services.nix
     ./modules/applications.nix
+    ./modules/cursor.nix
   ];
 
   home.username = "ludofr3";
