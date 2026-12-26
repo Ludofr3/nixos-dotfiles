@@ -2,7 +2,6 @@
 {
   imports = [
     ./modules/packages.nix
-    #./modules/wayle.nix
     ./modules/services.nix
     ./modules/applications.nix
   ];

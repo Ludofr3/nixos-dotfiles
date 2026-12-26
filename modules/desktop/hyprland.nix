@@ -15,7 +15,6 @@
     tree
     direnv
     blueman
-    inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
     (where-is-my-sddm-theme.override {
       variants = [ "qt5" ];
     })
@@ -30,12 +29,14 @@
 
   systemd.user.services.awww = {
     description = "Simple Wayland Wallpaper";
+    after = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
     serviceConfig = {
       ExecStart = "${pkgs.awww}/bin/awww-daemon";
-      Restart = "always";
+      Restart = "on-failure";
       RestartSec = 1;
+      Environment = "XDG_RUNTIME_DIR=%t";
     };
-    wantedBy = [ "default.target" ];
   };
 
   systemd.user.services.polkit-gnome-authentication-agent-1 = {

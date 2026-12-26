@@ -13,20 +13,23 @@
       grim
       slurp
       waybar
-      hyprpaper
       pavucontrol
       webcord
       hyprpanel
       hyprpicker
       vscode.fhs
-
       cava
       playerctl
       pamixer
       networkmanagerapplet
       swaynotificationcenter
       rofi
-      socat
+      nautilus
+      btop
+      nvtopPackages.full
+      networkmanager
+      libnotify
+      power-profiles-daemon
     ]
     ++ [
       pkgs-unstable.brave

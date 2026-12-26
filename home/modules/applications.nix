@@ -8,5 +8,7 @@
     "wofi".source = "${inputs.hyprland-dotfiles}/wofi";
 
     "kitty".source = "${inputs.hyprland-dotfiles}/kitty";
+
+    "rofi".source = "${inputs.hyprland-dotfiles}/rofi";
   };
 }

@@ -16,11 +16,8 @@
     };
 
     hyprpanel.url = "github:Jas-SinghFSU/HyprPanel/3332d309e4bdac156d383f26a5e2320dbcf8a7d3"; # Apl 23 2026 Archived
-    matugen.url = "github:InioX/Matugen";
     # FIXME: utiliser une version plus recente de flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=5e54c3c"; # unstable branch. Use github:gmodena/nix-flatpak/?ref=<tag> to pin releases.
-    nixos-generators.url = "github:nix-community/nixos-generators";
-    nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -28,7 +25,6 @@
       self,
       nixpkgs,
       nix-flatpak,
-      nixos-generators,
       ...
     }:
     let
