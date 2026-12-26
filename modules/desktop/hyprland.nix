@@ -25,6 +25,7 @@
     qt6.qtwayland
     libsForQt5.qtwayland
     libxcb-cursor
+    awww
   ];
 
   systemd.user.services.awww = {
