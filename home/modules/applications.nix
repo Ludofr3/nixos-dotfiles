@@ -1,6 +1,8 @@
 { inputs, ... }:
 {
   xdg.configFile = {
+    "hypr".source = "${inputs.hyprland-dotfiles}/hypr";
+
     "waybar".source = "${inputs.hyprland-dotfiles}/waybar";
 
     "wofi".source = "${inputs.hyprland-dotfiles}/wofi";
